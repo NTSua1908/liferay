@@ -1,0 +1,8 @@
+apiDir: "../faq-api/src/main/java"
+apiPackagePath: "com.pccc.faq.rest"
+application:
+  baseURI: "/faq"
+  className: "FaqRestApplication"
+  title: "FAQ REST"
+author: "Copilot"
+forcePredictableOperationId: true

@@ -1,0 +1,10 @@
+apply plugin: "com.liferay.portal.tools.service.builder"
+
+buildService {
+    apiDir = "../faq-api/src/main/java"
+}
+
+dependencies {
+    compileOnly group: "com.liferay.portal", name: "release.portal.api"
+    compileOnly project(":modules:faq:faq-api")
+}

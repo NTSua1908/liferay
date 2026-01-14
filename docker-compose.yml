@@ -1,0 +1,66 @@
+networks:
+  liferay-network:
+    driver: bridge
+    name: liferay_network_custom
+
+services:
+  # 1. Database (PostgreSQL)
+  database:
+    image: postgres:14-alpine
+    container_name: liferay-db
+    networks:
+      - liferay-network
+    environment:
+      POSTGRES_DB: lportal
+      POSTGRES_USER: liferay
+      POSTGRES_PASSWORD: liferaypassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  # 2. Search Engine (Elasticsearch)
+  elasticsearch:
+    build:
+      context: .
+      dockerfile: Dockerfile-elasticsearch
+    container_name: liferay-es
+    networks:
+      - liferay-network
+    environment:
+      - discovery.type=single-node
+      - cluster.name=LiferayElasticsearchCluster
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+
+  # 3. Liferay Portal
+  liferay:
+    image: liferay/portal:7.4.3.132-ga132
+    container_name: liferay-7.4
+    networks:
+      - liferay-network
+    ports:
+      - "8080:8080"
+      - "11311:11311"
+    environment:
+      - LIFERAY_JVM_OPTS=-Xmx4g -Xms4g
+    volumes:
+      # Mount cấu hình vào container
+      - ./configs/docker/portal-ext.properties:/opt/liferay/portal-ext.properties
+      - ./configs/docker/osgi/configs:/opt/liferay/osgi/configs
+      # Mount thư mục deploy để code xong copy vào đây là chạy
+      - ./build/docker/deploy:/opt/liferay/deploy
+      - liferay-data:/opt/liferay/data
+    depends_on:
+      - database
+      - elasticsearch
+
+volumes:
+  db-data:
+  es-data:
+  liferay-data:

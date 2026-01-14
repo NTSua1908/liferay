@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE resource-action-mapping PUBLIC "-//Liferay//DTD Resource Action Mapping 7.0.0//EN" "http://www.liferay.com/dtd/liferay-resource-action-mapping_7_0_0.dtd">
+
+<resource-action-mapping>
+	<model-resource>
+		<model-name>com.pccc.faq.model.FAQQuestion</model-name>
+		<portlet-ref>com_pccc_faq_web_FaqWebPortlet</portlet-ref>
+		<supports>
+			<action-key>ADD_QUESTION</action-key>
+			<action-key>ANSWER</action-key>
+			<action-key>DELETE</action-key>
+			<action-key>PERMISSIONS</action-key>
+			<action-key>PUBLISH</action-key>
+			<action-key>UPDATE</action-key>
+			<action-key>VIEW</action-key>
+		</supports>
+		<guest-defaults>
+			<action-key>VIEW</action-key>
+		</guest-defaults>
+		<guest-unsupported>
+			<action-key>ANSWER</action-key>
+			<action-key>DELETE</action-key>
+			<action-key>PERMISSIONS</action-key>
+			<action-key>PUBLISH</action-key>
+			<action-key>UPDATE</action-key>
+		</guest-unsupported>
+		<site-member-defaults>
+			<action-key>ADD_QUESTION</action-key>
+			<action-key>VIEW</action-key>
+		</site-member-defaults>
+	</model-resource>
+</resource-action-mapping>

@@ -1,0 +1,6 @@
+apply plugin: "com.liferay.portal.tools.rest.builder"
+
+dependencies {
+    compileOnly group: "com.liferay.portal", name: "release.portal.api"
+    compileOnly project(":modules:faq:faq-api")
+}
